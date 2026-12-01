@@ -4,11 +4,9 @@ from . import views
 
 from django.urls import path
 
-from rest_framework_simplejwt.views import (
-    TokenObtainPairView,
-    TokenRefreshView,
-    TokenVerifyView,
-)
+from rest_framework_simplejwt.views import TokenVerifyView
+
+from .auth import AuditedTokenObtainPairView, AuditedTokenRefreshView
 
 router = DefaultRouter()
 router.register('actors', views.ActorViewSet, basename='actor')
@@ -38,13 +36,18 @@ router.register('stores', views.StoreViewSet, basename='store')
 
 urlpatterns = [
     path(
+        "auth/audit/",
+        views.AuthenticationAuditListView.as_view(),
+        name="authentication_audit_list",
+    ),
+    path(
         "auth/token/",
-        TokenObtainPairView.as_view(),
+        AuditedTokenObtainPairView.as_view(),
         name="token_obtain_pair",
     ),
     path(
         "auth/token/refresh/",
-        TokenRefreshView.as_view(),
+        AuditedTokenRefreshView.as_view(),
         name="token_refresh",
     ),
     path(
