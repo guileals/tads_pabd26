@@ -41,10 +41,25 @@ VITE_SUPABASE_ANON_KEY=[ANON_KEY]
 
 ## Restaurando o banco de dados diretamente no Supabase
 
-Na aba `Project Overview` do seu projeto Supabase, clicar em `copy` e depois em `Direct connection string`. Configure o comando como descrito abaixo:
+Na aba `Project Overview` do seu projeto Supabase, clicar em `copy` e depois Direct Connection String. Configure o comando como descrito abaixo:
 
 ```bash
 pg_restore --verbose --clean --no-acl --no-owner -d "postgresql://postgres:[SENHA]@[LINK]:5432/postgres" dvdrental.tar
+```
+
+Se for executar de dentro do Codespaces, precisa usar Session Pooler do Supabase (Connect -> Direct Connection String -> Session Pooler). Cole o link, edite sua senha e execute:
+
+```bash
+pg_restore \
+  --verbose \
+  --dbname="[LINK_SESSION_POOLER]" \
+  --schema=public \
+  --clean \
+  --if-exists \
+  --no-acl \
+  --no-owner \
+  --no-privileges \
+  dvdrental.tar
 ```
 
 O que cada flag faz:

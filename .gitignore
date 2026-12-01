@@ -4,8 +4,38 @@ desafios/f1db-sql-postgresql.sql
 __pycache__/
 __init__.py
 
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.env
+
+
 # git rm -r --cached --ignore-unmatch -- ':(glob)**/__pycache__' ':(glob)**/__init__.py'
 # git add .gitignore
 # git status
 # git commit -m "Ignora caches e arquivos __init__.py"
 # git push --force origin main
+
+# --- Manter alterações no diretório, mas fora do stage (padrão):
+# git reset HEAD~1
