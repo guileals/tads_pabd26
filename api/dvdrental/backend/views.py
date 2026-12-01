@@ -7,8 +7,9 @@ from . import serializers
 from . import models
 from . import services
 
-from rest_framework.generics import RetrieveAPIView
+from rest_framework.generics import ListAPIView, RetrieveAPIView
 from rest_framework.permissions import IsAuthenticated, AllowAny, IsAdminUser
+from rest_framework.pagination import PageNumberPagination
 from drf_spectacular.utils import (
     OpenApiResponse,
     extend_schema,
@@ -16,6 +17,22 @@ from drf_spectacular.utils import (
 
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import filters
+
+
+class AuthenticationAuditPagination(PageNumberPagination):
+    page_size = 50
+    page_size_query_param = "page_size"
+    max_page_size = 100
+
+
+class AuthenticationAuditListView(ListAPIView):
+    queryset = models.AuthenticationAudit.objects.order_by(
+        "-occurred_at",
+        "-pk",
+    )
+    serializer_class = serializers.AuthenticationAuditSerializer
+    permission_classes = [IsAdminUser]
+    pagination_class = AuthenticationAuditPagination
 
 
 class UserProfileView(RetrieveAPIView):

@@ -4,6 +4,7 @@ from decimal import Decimal
 from .models import (
     Actor,
     Address,
+    AuthenticationAudit,
     Category,
     City,
     Country,
@@ -23,6 +24,23 @@ from .models import (
 from django.contrib.auth import get_user_model
 
 User = get_user_model()
+
+
+class AuthenticationAuditSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = AuthenticationAudit
+        fields = (
+            "id",
+            "occurred_at",
+            "event_type",
+            "succeeded",
+            "user",
+            "username",
+            "ip_address",
+            "user_agent",
+        )
+        read_only_fields = fields
+
 
 class UserProfileSerializer(serializers.ModelSerializer):
     class Meta:
