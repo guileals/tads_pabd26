@@ -10,10 +10,13 @@ export default function Panel({ session }: { session: Session }) {
   // O papel vem de app_metadata, que o usuário não consegue alterar.
   // Isto só controla a interface; quem protege os dados é a RLS no banco.
   const admin = session.user.app_metadata?.role === "admin";
+  const manager = session.user.app_metadata?.role === "manager";
   const [table, setTable] = useState(TABLES[0]);
   const availableTables = admin
     ? TABLES
-    : TABLES.filter(({ name }) => name === "film" || name === "actor");
+    : manager 
+      ? TABLES.filter(({ name }) => name === "film" || name === "actor" || name === "payment" || name === "rental") 
+      : TABLES.filter(({ name }) => name === "film" || name === "actor");
   const selectedTable = availableTables.includes(table)
     ? table
     : availableTables[0];
@@ -25,13 +28,12 @@ export default function Panel({ session }: { session: Session }) {
         <div className="flex flex-wrap items-center gap-3 text-sm">
           <span className="text-slate-600">{session.user.email}</span>
           <span
-            className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-              admin
+            className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${admin
                 ? "bg-indigo-100 text-indigo-800"
                 : "bg-slate-200 text-slate-700"
-            }`}
+              }`}
           >
-            {admin ? "Administrador" : "Autenticado"}
+            {admin ? "Administrador" : manager ? "Gerente" : "Autenticado"}
           </span>
           <button
             className={btnSecondary}
@@ -49,11 +51,10 @@ export default function Panel({ session }: { session: Session }) {
               <li key={tableConfig.name}>
                 <button
                   onClick={() => setTable(tableConfig)}
-                  className={`w-full rounded-md px-3 py-1.5 text-left text-sm font-medium ${
-                    tableConfig.name === selectedTable.name
+                  className={`w-full rounded-md px-3 py-1.5 text-left text-sm font-medium ${tableConfig.name === selectedTable.name
                       ? "bg-indigo-700 text-white"
                       : "text-slate-700 hover:bg-slate-200"
-                  }`}
+                    }`}
                 >
                   {tableConfig.name}
                 </button>
